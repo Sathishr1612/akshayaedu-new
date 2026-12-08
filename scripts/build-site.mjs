@@ -9,6 +9,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const sh = (cmd, cwd) => execSync(cmd, { cwd, stdio: 'inherit' });
 
+if (process.env.VITE_DEMO || process.env.MODE === 'demo') throw new Error('Refusing to build: demo settings are present in the environment.');
 console.log('> building portal');
 sh('npm run build', join(root, 'portal'));
 
@@ -65,4 +66,6 @@ RewriteRule ^portal/ /portal/index.html [L]
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 `);
+// Safety net: the customer-demo mode must never reach a deployable folder.
+sh('node scripts/check-no-demo.mjs dist', root);
 console.log('> done: ./dist is ready to deploy');

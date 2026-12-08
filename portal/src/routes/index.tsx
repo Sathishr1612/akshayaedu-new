@@ -33,6 +33,15 @@ const TestsPage = lz(() => import('@/pages/student/TestsPage'));
 const TakeTestPage = lz(() => import('@/pages/student/TakeTestPage'));
 const ResultPage = lz(() => import('@/pages/student/ResultPage'));
 const PerformancePage = lz(() => import('@/pages/student/PerformancePage'));
+const QuestionBankPage = lz(() => import('@/pages/management/QuestionBankPage'));
+const MgmtTestsPage = lz(() => import('@/pages/management/TestsPage'));
+const StudentPerformancePage = lz(() => import('@/pages/management/StudentPerformancePage'));
+const AnnouncementsPage = lz(() => import('@/pages/management/MiscPages').then((m) => ({ default: m.AnnouncementsPage })));
+const MyStudentsPage = lz(() => import('@/pages/management/MiscPages').then((m) => ({ default: m.MyStudentsPage })));
+const ReportsPage = lz(() => import('@/pages/management/MiscPages').then((m) => ({ default: m.ReportsPage })));
+const SettingsPage = lz(() => import('@/pages/management/MiscPages').then((m) => ({ default: m.SettingsPage })));
+const StudentMaterialsPage = lz(() => import('@/pages/student/StudentExtras').then((m) => ({ default: m.StudentMaterialsPage })));
+const StudentAnnouncementsPage = lz(() => import('@/pages/student/StudentExtras').then((m) => ({ default: m.StudentAnnouncementsPage })));
 const PaymentHistoryPage = lz(() => import('@/pages/student/PaymentHistoryPage'));
 const StudentOverview = lazy(() => import('@/pages/student/StudentOverview'));
 const ProfilePage = lazy(() => import('@/pages/ProfilePage'));
@@ -67,6 +76,13 @@ export default function AppRoutes() {
             <Route path="/management/materials" element={<MaterialsPage />} />
             <Route path="/management/enquiries" element={<EnquiriesPage />} />
             <Route path="/management/payments" element={<PaymentsPage />} />
+            <Route path="/management/question-bank" element={<QuestionBankPage />} />
+            <Route path="/management/tests" element={<MgmtTestsPage />} />
+            <Route path="/management/performance" element={<StudentPerformancePage />} />
+            <Route path="/management/announcements" element={<AnnouncementsPage />} />
+            <Route path="/management/my-students" element={<MyStudentsPage />} />
+            <Route path="/management/reports" element={<ReportsPage />} />
+            <Route path="/management/settings" element={<SettingsPage />} />
             <Route path="/management/schedule" element={<SchedulePage />} />
             <Route path="/management/attendance" element={<AttendancePage />} />
             <Route path="/management/profile" element={<ProfilePage />} />
@@ -83,6 +99,8 @@ export default function AppRoutes() {
             <Route path="/student/classes" element={<ClassesPage />} />
             <Route path="/student/timetable" element={<ClassesPage />} />
             <Route path="/student/payments" element={<PaymentHistoryPage />} />
+            <Route path="/student/materials" element={<StudentMaterialsPage />} />
+            <Route path="/student/announcements" element={<StudentAnnouncementsPage />} />
             <Route path="/student/attendance" element={<AttendanceViewPage />} />
             <Route path="/student/tests" element={<TestsPage />} />
             <Route path="/student/tests/take/:testId" element={<TakeTestPage />} />

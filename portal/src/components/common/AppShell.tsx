@@ -6,6 +6,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { visibleNav, type NavItem } from '@/features/auth/navigation';
 import { supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
+import { DemoBanner } from './DemoBanner';
 
 /** One shell shared by the Management Portal (admin/teacher/staff) and the Student Portal. */
 export function AppShell({ items, portalName, basePath }: { items: NavItem[]; portalName: string; basePath: string }) {
@@ -51,7 +52,7 @@ export function AppShell({ items, portalName, basePath }: { items: NavItem[]; po
   const logout = async () => { await signOut(); navigate('/login', { replace: true }); };
 
   return (
-    <div className="min-h-screen lg:flex">
+    <div className="min-h-screen"><DemoBanner /><div className="lg:flex">
       {/* desktop sidebar */}
       <aside className={cn('hidden shrink-0 flex-col bg-navy p-3 lg:flex', collapsed ? 'w-[76px]' : 'w-64')}>
         <Link to={basePath} className="mb-4 flex items-center gap-2 rounded-xl bg-white p-2"><img src="/portal/logo.png" alt="Akshaya Educational Foundation" className="h-9 w-auto" /></Link>
@@ -84,10 +85,10 @@ export function AppShell({ items, portalName, basePath }: { items: NavItem[]; po
           <div className="hidden text-right text-sm leading-tight sm:block">
             <p className="font-semibold text-navy">{state.profile.full_name}</p><p className="capitalize text-muted">{state.role}</p>
           </div>
-          <button onClick={logout} className="flex min-h-[44px] items-center gap-2 rounded-xl px-3 text-sm font-semibold text-navy hover:bg-gold-soft"><LogOut className="h-4 w-4" aria-hidden /><span className="hidden sm:inline">Logout</span></button>
+          <button onClick={logout} aria-label="Logout" className="flex min-h-[44px] items-center gap-2 rounded-xl px-3 text-sm font-semibold text-navy hover:bg-gold-soft"><LogOut className="h-4 w-4" aria-hidden /><span className="hidden sm:inline">Logout</span></button>
         </header>
         <main className="mx-auto w-full max-w-6xl p-4 sm:p-6"><Outlet /></main>
       </div>
-    </div>
+    </div></div>
   );
 }

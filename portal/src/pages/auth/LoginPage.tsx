@@ -5,7 +5,8 @@ import { z } from 'zod';
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { homeFor } from '@/features/auth/navigation';
-import { env } from '@/lib/env';
+import { env, isDemo } from '@/lib/env';
+import { supabase } from '@/lib/supabase';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Field } from '@/components/forms/Field';
@@ -20,7 +21,7 @@ export default function LoginPage() {
   const location = useLocation() as { state?: { from?: string } };
   const management = params.get('as') === 'management';
   const [error, setError] = useState<string | null>(null);
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<Form>({ resolver: zodResolver(schema) });
+  const { register, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm<Form>({ resolver: zodResolver(schema) });
 
   if (state) return <Navigate to={homeFor(state.role)} replace />;
 
@@ -44,6 +45,11 @@ export default function LoginPage() {
         <Field id="password" label="Password" error={errors.password?.message}><Input id="password" type="password" autoComplete="current-password" {...register('password')} aria-describedby="password-err" /></Field>
         <Button type="submit" variant="navy" className="w-full" disabled={isSubmitting || !env.configured}>{isSubmitting ? 'Signing in…' : 'Sign in'}</Button>
       </form>
+      {isDemo && (
+        <div className="mt-5 rounded-xl border border-gold bg-gold-soft p-3 text-sm"><p className="mb-2 font-bold">Demo accounts (sample data only)</p>
+          <ul className="space-y-1">{((supabase as any).__demoAccounts as { email: string; password: string; role: string }[]).map((a) => (
+            <li key={a.email}><button type="button" className="min-h-[44px] w-full rounded-lg bg-white px-3 text-left hover:bg-cream" onClick={() => { setValue('email', a.email); setValue('password', a.password); }}><b className="capitalize">{a.role}</b> · {a.email}</button></li>))}</ul>
+          <p className="mt-2 text-xs">Click an account to fill the form, then press Sign in.</p></div>)}
       <div className="mt-4 flex flex-wrap justify-between gap-2 text-sm">
         <Link className="font-semibold text-navy underline" to="/forgot-password">Forgot password?</Link>
         {!management && <Link className="font-semibold text-navy underline" to="/register">New student? Register</Link>}

@@ -11,6 +11,9 @@ One repository, one domain, one backend:
 
 Current status: **Phases 1-2 complete, Phase 3 foundation in place.** See [docs/STATUS.md](docs/STATUS.md).
 
+## Customer demo (no backend needed)
+`npm run demo:install && npm run demo` then open http://localhost:5180/portal/login. Accounts and walkthrough: [docs/DEMO.md](docs/DEMO.md).
+
 ## Quick start (local)
 ```bash
 # 1. database tests (no Supabase account needed; runs all migrations on an in-process PostgreSQL)

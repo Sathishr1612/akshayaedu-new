@@ -64,7 +64,7 @@ export default function MaterialsPage() {
       <PageHeader title={state?.role === 'teacher' ? 'Upload materials' : 'Study materials'} subtitle="Files are private. Students get short-lived links, only for courses they are enrolled in." />
       <Field id="course" label="Course"><select id="course" className={sel} value={courseId} onChange={(e) => setCourseId(e.target.value)}><option value="">Select a course</option>{courses.data?.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}</select></Field>
       {courseId && <>
-        <Card><h2 className="mb-3 font-head font-bold">Add material</h2><Notice msg={msg} />
+        <Card><h2 className="mb-3 font-head font-bold">Add material</h2><Notice msg={msg} /><Notice msg={a.msg} />
           <form onSubmit={submit} className="mt-2 grid gap-3 sm:grid-cols-2">
             <Field id="mtitle" label="Title"><Input id="mtitle" required maxLength={200} value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} /></Field>
             <Field id="mcat" label="Type"><select id="mcat" className={sel} value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })}><option value="notes">Notes</option><option value="question_paper">Question paper</option><option value="assignment">Assignment</option><option value="resource">Learning resource</option></select></Field>

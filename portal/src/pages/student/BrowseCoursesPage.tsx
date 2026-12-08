@@ -5,6 +5,7 @@ import { run } from '@/features/common/queries';
 import { useAction } from '@/features/common/useAction';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { formatINR } from '@/lib/utils';
+import { isDemo } from '@/lib/env';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
@@ -84,7 +85,8 @@ export default function BrowseCoursesPage() {
           {!statusOf(view.id) && <form className="space-y-3 border-t border-line pt-3" onSubmit={async (e) => { e.preventDefault(); if (await a.run(() => supabase.rpc('request_enrollment', { p_course: view.id, p_batch: batch || null }), 'Enrollment requested. Access starts once your payment is confirmed.')) setView(null); }}>
             {bFor(view.id).length > 0 && <Field id="batch" label="Choose a batch"><select id="batch" required className={sel + ' w-full'} value={batch} onChange={(e) => setBatch(e.target.value)}><option value="">Select batch</option>{bFor(view.id).map((b) => <option key={b.id} value={b.id}>{b.name}{b.timings ? ` · ${b.timings}` : ''}</option>)}</select></Field>}
             <p className="rounded-xl bg-cream p-3">Online payment checkout is not enabled yet. After you request enrollment, the institute will confirm your payment and activate access.</p>
-            <Button type="submit" variant="navy" disabled={a.busy}>Request enrollment</Button></form>}
+            <div className="flex flex-wrap gap-2"><Button type="submit" variant="navy" disabled={a.busy}>Request enrollment</Button>
+              {isDemo && <Button type="button" disabled={a.busy || (bFor(view.id).length > 0 && !batch)} onClick={async () => { const ok = await a.run(async () => { const r = await supabase.rpc('request_enrollment', { p_course: view.id, p_batch: batch || null }); if (r.error) return r; return supabase.rpc('demo_simulate_payment', { p_enrollment: r.data }); }, 'SIMULATED payment complete. Your course is now active.'); if (ok) setView(null); }}>Request and pay (SIMULATED)</Button>}</div></form>}
         </div>)}</Modal>
     </div>
   );

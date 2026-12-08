@@ -1,5 +1,21 @@
 # Status, test results, pending work
 
+## Iteration 3: customer demo mode (see docs/DEMO.md)
+Added a local, credential-free demo (`npm run demo`, port 5180) with 66 students, 7 faculty, 13 courses, exams, performance data and simulated payments. New screens built for it (and usable against the real backend): **question bank, test builder (online MCQ + offline paper), results, offline marks, retests, student performance (teacher), announcements, reports (8 Excel exports), settings (performance thresholds), my students, student materials/announcements, richer student dashboard**.
+
+| Suite | Result |
+|---|---|
+| Demo workflows, desktop Chrome + Pixel 5 (`cd e2e && npm run test:demo`) | **32 / 32** |
+| Production e2e (mocked API; 4 device profiles) | **119 / 120** first run; the one failure (iPhone WebKit, a 5 s timeout) passed on 2 reruns alone |
+| Portal unit tests | **15 / 15** (added seed integrity) |
+| Database / RLS | **70 / 70** (unchanged) |
+| Production build | passes; `check-no-demo` confirms no demo code/credentials in dist |
+
+Bugs found and fixed while building the demo: login filters ignored unselected columns (demo engine); demo student id collided with a generated student; materials publish/delete gave no feedback (**real UI bug**); mobile Logout button had no accessible name (**real a11y bug**); dashboard chart axes clipped. The demo engine is NOT the security layer: real access control remains the SQL RLS tested above.
+
+Still pending for production (unchanged): Supabase connection and live verification, Razorpay functions, site asset optimisation. The new management screens have been exercised only against the demo engine, not the real database, so expect small adjustments (e.g. PostgREST embedding) at first live run.
+
+
 _Updated: 2026-12-08, end of Iteration 2 (branch `dev`). "Tested" means actually run; see the limits of each suite._
 
 ## Decisions approved by the owner

@@ -30,7 +30,7 @@ export default function PaymentsPage() {
         { header: 'Student', primary: true, cell: (r) => r.student_profiles?.profiles?.full_name },
         { header: 'Course', cell: (r) => r.courses?.title },
         { header: 'Amount', cell: (r) => formatINR(r.amount_paise) },
-        { header: 'Method', cell: (r) => r.method.replace('_', ' ') },
+        { header: 'Method', cell: (r) => <>{r.method.replace('_', ' ')} {r.reference?.startsWith('DEMO') && <Badge tone="amber">simulated</Badge>}</> },
         { header: 'Status', cell: (r) => <Badge tone={statusTone(r.status)}>{r.status}</Badge> },
         { header: 'Receipt', cell: (r) => r.receipt_no ?? '–' },
         { header: 'Date', cell: (r) => formatIST(r.captured_at ?? r.created_at, { dateStyle: 'medium' }) },

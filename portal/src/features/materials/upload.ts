@@ -1,5 +1,5 @@
 import { supabase } from '@/lib/supabase';
-import { env } from '@/lib/env';
+import { env, isDemo } from '@/lib/env';
 
 export const MAX_BYTES = 25 * 1024 * 1024;
 export const ALLOWED: Record<string, { kind: 'pdf' | 'docx' | 'image'; ext: string[] }> = {
@@ -27,6 +27,7 @@ export const buildPath = (courseId: string, name: string) => `${courseId}/${cryp
 
 /** Uploads to the PRIVATE bucket with progress events (supabase-js has none), using the user's own token. */
 export async function uploadWithProgress(path: string, file: File, onProgress: (pct: number) => void): Promise<void> {
+  if (isDemo) { await (supabase as any).__demoUpload(path, file, onProgress); return; }   // dev-server demo only (dead code in production)
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
   if (!token) throw new Error('Please sign in again.');
