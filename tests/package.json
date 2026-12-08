@@ -1,0 +1,12 @@
+{
+  "name": "akshaya-db-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:db": "node db/run.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.2.17",
+    "@supabase/supabase-js": "^2.47.10"
+  }
+}

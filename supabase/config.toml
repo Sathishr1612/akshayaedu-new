@@ -1,0 +1,46 @@
+# Local development configuration (supabase CLI). Hosted-project auth settings must be mirrored in the
+# Supabase dashboard: see docs/BACKEND_SETUP.md.
+project_id = "akshaya-education"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[db.migrations]
+enabled = true
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173/portal/"
+additional_redirect_urls = ["http://localhost:5173/portal/login", "http://localhost:5173/portal/reset-password"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true                  # students self-register; the DB trigger forces role = student
+minimum_password_length = 10
+password_requirements = "letters_digits"
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = true           # email verification required before first login
+secure_password_change = true
+max_frequency = "60s"
+
+[auth.rate_limit]
+email_sent = 4
+sign_in_sign_ups = 30
+token_refresh = 150
+
+[storage]
+enabled = true
+file_size_limit = "25MiB"
+
+[functions.invite-user]
+verify_jwt = true
