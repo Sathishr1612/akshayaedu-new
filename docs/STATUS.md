@@ -63,3 +63,6 @@ To unblock, create a **development** Supabase project and put in `portal/.env.lo
 3. Razorpay test keys (then live keys after KYC).
 4. Cloudflare account/domain.
 5. Permission to `git push -u origin dev` (not done).
+
+## Iteration 4: simplified roles
+Only Admin, Teacher and Student are exposed in the demo login and the invite form; the Staff role, permissions, policies and tests remain in the database/backend for a future release. Demo suite now 40/40 (incl. one-click logins for all three roles, teacher restrictions, no Staff text on the login screen).

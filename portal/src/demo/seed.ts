@@ -6,7 +6,6 @@ export const DEMO_ACCOUNTS = [
   { email: 'admin@example.com', password: 'AdminDemo123!', role: 'admin', id: '00000004-0000-4000-8000-000000000001' },
   { email: 'teacher@example.com', password: 'TeacherDemo123!', role: 'teacher', id: '00000004-0000-4000-8000-000000000010' },
   { email: 'student@example.com', password: 'StudentDemo123!', role: 'student', id: '00000004-0000-4000-8000-000000000a00' },
-  { email: 'staff@example.com', password: 'StaffDemo123!', role: 'staff', id: '00000004-0000-4000-8000-000000000002' },
 ] as const;
 
 const id = (ns: number, n: number) => `${ns.toString(16).padStart(8, '0')}-0000-4000-8000-${n.toString(16).padStart(12, '0')}`;
@@ -45,8 +44,6 @@ export function buildSeed(now = Date.now()): DB {
     db.user_roles.push({ user_id: uid, role });
   };
   person(DEMO_ACCOUNTS[0].id, 'admin@example.com', 'Meera Krishnan (Demo Admin)', 'admin');
-  person(DEMO_ACCOUNTS[3].id, 'staff@example.com', 'Rohit Verma (Demo Staff)', 'staff');
-  ['students.read', 'students.write', 'enquiries.manage', 'enrollments.manage', 'payments.read', 'payments.record', 'reports.view'].forEach((p) => db.user_permissions.push({ user_id: DEMO_ACCOUNTS[3].id, permission_code: p }));
   const T = [
     ['teacher@example.com', 'Priya Nair (Demo Teacher)', 'Physics'], ['arvind.rao@demo.test', 'Arvind Rao', 'Mathematics'], ['kavitha.s@demo.test', 'Kavitha Subramanian', 'Chemistry'],
     ['suresh.patil@demo.test', 'Suresh Patil', 'Biology / Computer Science'], ['anita.d@demo.test', 'Anita Deshpande', 'English'], ['mohan.das@demo.test', 'Mohan Das', 'Mathematics'], ['lakshmi.bhat@demo.test', 'Lakshmi Bhat', 'Hindi / Sanskrit'],
@@ -122,7 +119,7 @@ export function buildSeed(now = Date.now()): DB {
         db.enrollments.push({ id: enrId, student_id: uid, course_id: course[code].id, batch_id: batchOf(code, n), status: pending ? 'pending' : 'active', valid_from: pending ? null : ago(regd - 1), valid_until: '2027-03-16T00:00:00.000Z', activated_at: pending ? null : ago(regd - 1), approved_by: pending ? null : DEMO_ACCOUNTS[0].id, status_reason: null, created_at: ago(regd) });
         if (!pending) {
           const online = r() < 0.6;
-          db.payments.push({ id: id(10, db.payments.length + 1), student_id: uid, course_id: course[code].id, enrollment_id: enrId, amount_paise: course[code].fee_paise, currency: 'INR', method: online ? 'razorpay' : pick(['cash', 'upi_offline']), status: 'captured', razorpay_order_id: online ? `demo_order_${n}_${code}` : null, razorpay_payment_id: online ? `demo_pay_${n}_${code}` : null, receipt_no: `DEMO-2026-${String(db.payments.length + 1).padStart(6, '0')}`, reference: online ? 'DEMO SIMULATED' : 'DEMO RECORD', failure_reason: null, recorded_by: online ? null : DEMO_ACCOUNTS[3].id, captured_at: ago(regd - 1), created_at: ago(regd - 1) });
+          db.payments.push({ id: id(10, db.payments.length + 1), student_id: uid, course_id: course[code].id, enrollment_id: enrId, amount_paise: course[code].fee_paise, currency: 'INR', method: online ? 'razorpay' : pick(['cash', 'upi_offline']), status: 'captured', razorpay_order_id: online ? `demo_order_${n}_${code}` : null, razorpay_payment_id: online ? `demo_pay_${n}_${code}` : null, receipt_no: `DEMO-2026-${String(db.payments.length + 1).padStart(6, '0')}`, reference: online ? 'DEMO SIMULATED' : 'DEMO RECORD', failure_reason: null, recorded_by: online ? null : DEMO_ACCOUNTS[0].id, captured_at: ago(regd - 1), created_at: ago(regd - 1) });
         }
       }
     }

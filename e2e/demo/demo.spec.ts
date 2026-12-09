@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const ACC = { admin: ['admin@example.com', 'AdminDemo123!'], teacher: ['teacher@example.com', 'TeacherDemo123!'], student: ['student@example.com', 'StudentDemo123!'], staff: ['staff@example.com', 'StaffDemo123!'] } as const;
+const ACC = { admin: ['admin@example.com', 'AdminDemo123!'], teacher: ['teacher@example.com', 'TeacherDemo123!'], student: ['student@example.com', 'StudentDemo123!'] } as const;
 type Who = keyof typeof ACC;
 
 async function login(page: Page, who: Who) {
@@ -27,14 +27,37 @@ test.beforeEach(async ({ page }) => {
 
 test('demo banner, credentials helper and wrong-password rejection', async ({ page }) => {
   await expect(page.getByRole('note')).toContainText('DEMO MODE');
-  await expect(page.getByText('Demo accounts (sample data only)')).toBeVisible();
+  await expect(page.getByText('Demo access (sample data only)')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Admin Login/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Teacher Login/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Student Login/ })).toBeVisible();
+  await expect(page.getByText(/staff/i)).toHaveCount(0);                       // no Staff option anywhere on the login screen
   await page.getByLabel('Email').fill(ACC.admin[0]); await page.getByLabel('Password').fill('wrong-password');
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByRole('alert')).toContainText('Incorrect email or password');
   await noHScroll(page);
 });
 
-for (const who of ['admin', 'teacher', 'student', 'staff'] as Who[]) {
+for (const [btn, url] of [['Admin Login', /\/portal\/management$/], ['Teacher Login', /\/portal\/management$/], ['Student Login', /\/portal\/student$/]] as [string, RegExp][]) {
+  test(`one-click ${btn} signs in`, async ({ page }) => {
+    await page.getByRole('button', { name: new RegExp(btn) }).click();
+    await expect(page).toHaveURL(url);
+    await expect(page.getByRole('note')).toContainText('DEMO MODE');
+    await noHScroll(page);
+  });
+}
+test('teacher one-click login is the restricted teacher, not an admin', async ({ page }) => {
+  await page.getByRole('button', { name: /Teacher Login/ }).click();
+  await expect(page).toHaveURL(/\/portal\/management$/);
+  await expect(page.getByRole('navigation', { name: /navigation/ }).getByRole('link', { name: 'Payments' })).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: /navigation/ }).getByRole('link', { name: 'Settings' })).toHaveCount(0);
+});
+test('invite form offers teachers only (no Staff)', async ({ page }) => {
+  await login(page, 'admin'); await page.goto('/portal/management/faculty');
+  await page.getByRole('button', { name: 'Invite teacher' }).click();
+  await expect(page.getByRole('dialog').getByText(/staff/i)).toHaveCount(0);
+});
+for (const who of ['admin', 'teacher', 'student'] as Who[]) {
   test(`${who} can sign in and lands in the right portal`, async ({ page }) => { await login(page, who); await expect(page.getByRole('note')).toContainText('DEMO MODE'); await noHScroll(page); });
 }
 

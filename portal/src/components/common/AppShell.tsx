@@ -54,7 +54,7 @@ export function AppShell({ items, portalName, basePath }: { items: NavItem[]; po
   return (
     <div className="min-h-screen"><DemoBanner /><div className="lg:flex">
       {/* desktop sidebar */}
-      <aside className={cn('hidden shrink-0 flex-col bg-navy p-3 lg:flex', collapsed ? 'w-[76px]' : 'w-64')}>
+      <aside className={cn('hidden shrink-0 flex-col bg-navy p-3 lg:sticky lg:top-0 lg:flex lg:h-screen lg:self-start', collapsed ? 'w-[76px]' : 'w-64')}>
         <Link to={basePath} className="mb-4 flex items-center gap-2 rounded-xl bg-white p-2"><img src="/portal/logo.png" alt="Akshaya Educational Foundation" className="h-9 w-auto" /></Link>
         <nav aria-label={`${portalName} navigation`} className="flex-1 overflow-y-auto">{links}</nav>
         <button onClick={() => setCollapsed((c) => !c)} className="mt-2 flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm text-white/70 hover:bg-white/10" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
@@ -87,7 +87,7 @@ export function AppShell({ items, portalName, basePath }: { items: NavItem[]; po
           </div>
           <button onClick={logout} aria-label="Logout" className="flex min-h-[44px] items-center gap-2 rounded-xl px-3 text-sm font-semibold text-navy hover:bg-gold-soft"><LogOut className="h-4 w-4" aria-hidden /><span className="hidden sm:inline">Logout</span></button>
         </header>
-        <main className="mx-auto w-full max-w-6xl p-4 sm:p-6"><Outlet /></main>
+        <main className="mx-auto w-full max-w-[1400px] p-4 sm:p-6 xl:p-8"><Outlet /></main>
       </div>
     </div></div>
   );

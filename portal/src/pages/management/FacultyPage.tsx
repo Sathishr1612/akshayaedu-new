@@ -18,13 +18,12 @@ interface Row { id: string; user_id: string; faculty_code: string; show_publicly
 const sel = 'min-h-[44px] w-full rounded-xl border border-line bg-white px-3 text-base';
 
 function Invite({ onDone }: { onDone: () => void }) {
-  const [f, setF] = useState({ full_name: '', email: '', phone: '', role: 'teacher' }); const [perms, setPerms] = useState<string[]>([]);
+  const [f, setF] = useState({ full_name: '', email: '', phone: '', role: 'teacher' });
   const [busy, setBusy] = useState(false); const [msg, setMsg] = useState<Msg>(null);
-  const codes = useQuery({ queryKey: ['permissions'], queryFn: () => run<{ code: string; description: string }[]>(supabase.from('permissions').select('*').order('code')) });
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setMsg(null);
     // The Edge Function re-checks that the caller is an admin; this form is only a convenience.
-    const { error, data } = await supabase.functions.invoke('invite-user', { body: { ...f, phone: f.phone || undefined, permissions: f.role === 'staff' ? perms : undefined } });
+    const { error, data } = await supabase.functions.invoke('invite-user', { body: { ...f, phone: f.phone || undefined, permissions: undefined } });
     setBusy(false);
     if (error || data?.error) return setMsg({ ok: false, text: data?.error ?? friendlyError(error) });
     setMsg({ ok: true, text: 'Invitation sent. They will set their own password from the email link.' }); onDone();
@@ -34,9 +33,6 @@ function Invite({ onDone }: { onDone: () => void }) {
       <Field id="iname" label="Full name"><Input id="iname" required value={f.full_name} onChange={(e) => setF({ ...f, full_name: e.target.value })} /></Field>
       <Field id="iemail" label="Email"><Input id="iemail" type="email" required value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></Field>
       <Field id="iphone" label="Mobile (optional)"><Input id="iphone" type="tel" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></Field>
-      <Field id="irole" label="Role"><select id="irole" className={sel} value={f.role} onChange={(e) => setF({ ...f, role: e.target.value })}><option value="teacher">Teacher</option><option value="staff">Staff</option></select></Field>
-      {f.role === 'staff' && <fieldset className="space-y-1 rounded-xl border border-line p-3"><legend className="px-1 text-sm font-semibold">Staff permissions</legend>
-        {codes.data?.map((c) => <label key={c.code} className="flex min-h-[40px] items-center gap-2 text-sm"><input type="checkbox" className="h-5 w-5" checked={perms.includes(c.code)} onChange={(e) => setPerms(e.target.checked ? [...perms, c.code] : perms.filter((p) => p !== c.code))} />{c.description}</label>)}</fieldset>}
       <Button type="submit" variant="navy" disabled={busy}>{busy ? 'Sending…' : 'Send invitation'}</Button></form>
   );
 }
@@ -66,7 +62,7 @@ export default function FacultyPage() {
   const [invite, setInvite] = useState(false); const [assign, setAssign] = useState<Row | null>(null);
   return (
     <div>
-      <PageHeader title="Faculty" subtitle="Teachers see only the courses assigned to them." actions={<Button variant="navy" onClick={() => setInvite(true)}>Invite teacher / staff</Button>} />
+      <PageHeader title="Faculty" subtitle="Teachers see only the courses assigned to them." actions={<Button variant="navy" onClick={() => setInvite(true)}>Invite teacher</Button>} />
       <div className="mb-3"><Notice msg={a.msg} /></div>
       <DataTable rows={q.data ?? []} empty={q.isLoading ? 'Loading…' : 'No faculty yet. Invite your first teacher.'} columns={[
         { header: 'Name', primary: true, cell: (r) => <>{r.profiles?.full_name} <span className="text-sm font-normal text-muted">{r.faculty_code}</span></> },
@@ -77,7 +73,7 @@ export default function FacultyPage() {
         { header: 'Actions', cell: (r) => <div className="flex flex-wrap gap-2"><Button variant="outline" onClick={() => setAssign(r)}>Assignments</Button>
           <Button variant="ghost" disabled={a.busy} onClick={() => window.confirm(`${r.profiles?.is_active ? 'Deactivate' : 'Activate'} ${r.profiles?.full_name}?`) && a.run(() => supabase.rpc('set_user_active', { p_user: r.user_id, p_active: !r.profiles?.is_active }), 'Account updated.')}>{r.profiles?.is_active ? 'Deactivate' : 'Activate'}</Button></div> },
       ]} />
-      <Modal open={invite} title="Invite a team member" onClose={() => setInvite(false)}><Invite onDone={() => a.run(async () => ({ error: null }), 'Invitation sent.')} /></Modal>
+      <Modal open={invite} title="Invite a teacher" onClose={() => setInvite(false)}><Invite onDone={() => a.run(async () => ({ error: null }), 'Invitation sent.')} /></Modal>
       <Modal open={!!assign} title={`Assignments · ${assign?.profiles?.full_name ?? ''}`} onClose={() => setAssign(null)}>{assign && <Assignments t={q.data?.find((x) => x.id === assign.id) ?? assign} />}</Modal>
     </div>
   );

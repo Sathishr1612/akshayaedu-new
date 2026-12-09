@@ -25,9 +25,8 @@ Wait for "ready", then open:
 | Admin | admin@example.com | AdminDemo123! |
 | Teacher (Physics, Class 10 and 12) | teacher@example.com | TeacherDemo123! |
 | Student (Aarav Menon, Class 10) | student@example.com | StudentDemo123! |
-| Staff (extra, enquiries/payments/students) | staff@example.com | StaffDemo123! |
 
-The login page lists them; click one to fill the form, then press **Sign in**. Passwords are still checked.
+The login page shows three buttons (**Admin Login**, **Teacher Login**, **Student Login**): one click signs in with that demo account. You can also type the credentials. There is no Staff option in this release; Staff support remains in the backend (database roles and policies) as an optional future feature.
 
 ## Sample data
 66 students (Classes 6-12) · 7 faculty · 13 courses (online and offline, one draft that stays off the public site) · 8 subjects · materials and question papers · class schedules (past and upcoming) · attendance records · ~100 payments (every online one is marked **simulated**) · question bank (40 MCQs) · 4 online tests + 1 offline paper · attempts for ~14 students · 12 enquiries · announcements.
