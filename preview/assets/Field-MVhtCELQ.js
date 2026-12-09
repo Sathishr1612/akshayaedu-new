@@ -1,0 +1,1 @@
+import{j as e}from"./index-Diaza4xq.js";import{L as l}from"./input-CAfkwziZ.js";function x({id:r,label:s,error:t,children:i}){return e.jsxs("div",{children:[e.jsx(l,{htmlFor:r,children:s}),i,t&&e.jsx("p",{id:`${r}-err`,role:"alert",className:"mt-1 text-sm text-red-700",children:t})]})}export{x as F};

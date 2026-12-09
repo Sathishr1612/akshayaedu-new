@@ -17,7 +17,8 @@ console.log('> assembling dist/');
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 for (const f of readdirSync(root)) {
-  if (/\.html$/.test(f) || ['style.css', 'script.js'].includes(f)) cpSync(join(root, f), join(dist, f));
+  // 404.html is the GitHub Pages demo-preview redirect; it must never ship in the production build
+  if ((/\.html$/.test(f) && f !== '404.html') || ['style.css', 'script.js'].includes(f)) cpSync(join(root, f), join(dist, f));
 }
 cpSync(join(root, 'assets'), join(dist, 'assets'), { recursive: true });
 cpSync(join(root, 'portal', 'dist'), join(dist, 'portal'), { recursive: true });

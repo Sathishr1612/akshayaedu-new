@@ -12,18 +12,21 @@ import { demoSitePlugin } from './demo/vite-demo-plugin';
 //   3. scripts/check-no-demo.mjs fails the site build if any demo code/credentials reach dist/.
 export default defineConfig(({ command, mode }) => {
   const demo = mode === 'demo';
+  const preview = mode === 'preview';   // public, labelled demo build for customers (scripts/build-demo-preview.mjs)
   if (demo && command !== 'serve') throw new Error('Demo mode can only run on the local dev server, never in a build.');
+  if (preview && process.env.PUBLIC_DEMO_PREVIEW !== 'yes-labelled-preview') throw new Error('The public demo preview can only be built with scripts/build-demo-preview.mjs.');
   return {
-    base: '/portal/',
+    base: preview ? './' : '/portal/',
     plugins: [react(), ...(demo ? [demoSitePlugin()] : [])],
     resolve: {
       alias: [
-        ...(demo ? [{ find: /^@\/lib\/supabase$/, replacement: path.resolve(__dirname, 'src/demo/client.ts') }] : []),
+        ...(demo || preview ? [{ find: /^@\/lib\/supabase$/, replacement: path.resolve(__dirname, 'src/demo/client.ts') }] : []),
         { find: '@', replacement: path.resolve(__dirname, 'src') },
       ],
     },
     build: {
-      outDir: 'dist',
+      outDir: preview ? path.resolve(__dirname, '../preview') : 'dist',
+      emptyOutDir: true,
       sourcemap: false,
       rollupOptions: { output: { manualChunks: { vendor: ['react', 'react-dom', 'react-router-dom'], supabase: ['@supabase/supabase-js'] } } },
     },

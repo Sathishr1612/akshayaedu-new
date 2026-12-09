@@ -3,7 +3,8 @@ const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
 /** True ONLY on the local dev server started with `npm run demo`. Vite replaces DEV/MODE at build time,
  *  so in a production bundle this is the constant `false` and all demo-only branches are removed. */
-export const isDemo: boolean = import.meta.env.DEV && import.meta.env.MODE === 'demo';
+export const isPreview: boolean = import.meta.env.MODE === 'preview';   // public, clearly-labelled demo build (scripts/build-demo-preview.mjs only)
+export const isDemo: boolean = (import.meta.env.DEV && import.meta.env.MODE === 'demo') || isPreview;
 
 export const env = {
   supabaseUrl: url ?? '',

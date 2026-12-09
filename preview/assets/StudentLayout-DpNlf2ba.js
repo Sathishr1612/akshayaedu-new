@@ -1,0 +1,1 @@
+import{j as t,s as o}from"./index-Diaza4xq.js";import{A as r}from"./AppShell-CDpVsRHx.js";import"./vendor-DkIBWBI0.js";import"./supabase-C1FmrZbK.js";import"./useQuery-Dul44QRx.js";import"./utils-DJLWnvcI.js";import"./DemoBanner-D9HeKloG.js";import"./x-Vojr-_Nz.js";function d(){return t.jsx(r,{items:o,portalName:"Student Portal",basePath:"/student"})}export{d as default};

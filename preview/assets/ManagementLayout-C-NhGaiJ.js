@@ -1,0 +1,1 @@
+import{j as t,m as a}from"./index-Diaza4xq.js";import{A as m}from"./AppShell-CDpVsRHx.js";import"./vendor-DkIBWBI0.js";import"./supabase-C1FmrZbK.js";import"./useQuery-Dul44QRx.js";import"./utils-DJLWnvcI.js";import"./DemoBanner-D9HeKloG.js";import"./x-Vojr-_Nz.js";function u(){return t.jsx(m,{items:a,portalName:"Management Portal",basePath:"/management"})}export{u as default};

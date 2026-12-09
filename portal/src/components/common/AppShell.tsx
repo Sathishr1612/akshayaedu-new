@@ -55,7 +55,7 @@ export function AppShell({ items, portalName, basePath }: { items: NavItem[]; po
     <div className="min-h-screen"><DemoBanner /><div className="lg:flex">
       {/* desktop sidebar */}
       <aside className={cn('hidden shrink-0 flex-col bg-navy p-3 lg:sticky lg:top-0 lg:flex lg:h-screen lg:self-start', collapsed ? 'w-[76px]' : 'w-64')}>
-        <Link to={basePath} className="mb-4 flex items-center gap-2 rounded-xl bg-white p-2"><img src="/portal/logo.png" alt="Akshaya Educational Foundation" className="h-9 w-auto" /></Link>
+        <Link to={basePath} className="mb-4 flex items-center gap-2 rounded-xl bg-white p-2"><img src={`${import.meta.env.BASE_URL}logo.png`} alt="Akshaya Educational Foundation" className="h-9 w-auto" /></Link>
         <nav aria-label={`${portalName} navigation`} className="flex-1 overflow-y-auto">{links}</nav>
         <button onClick={() => setCollapsed((c) => !c)} className="mt-2 flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm text-white/70 hover:bg-white/10" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
           {collapsed ? <ChevronsRight className="h-5 w-5" /> : <><ChevronsLeft className="h-5 w-5" /><span>Collapse</span></>}
@@ -66,7 +66,7 @@ export function AppShell({ items, portalName, basePath }: { items: NavItem[]; po
       {open && <div className="fixed inset-0 z-40 bg-black/50 lg:hidden" onClick={() => setOpen(false)} aria-hidden />}
       <aside className={cn('fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] transform bg-navy p-3 transition-transform lg:hidden', open ? 'translate-x-0' : '-translate-x-full')} aria-label={`${portalName} navigation`} aria-hidden={!open}>
         <div className="mb-3 flex items-center justify-between">
-          <img src="/portal/logo.png" alt="Akshaya Educational Foundation" className="h-9 rounded-lg bg-white p-1" />
+          <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Akshaya Educational Foundation" className="h-9 rounded-lg bg-white p-1" />
           <button onClick={() => setOpen(false)} className="grid h-11 w-11 place-items-center text-white" aria-label="Close menu"><X /></button>
         </div>
         <nav aria-label={`${portalName} navigation`} className="max-h-[calc(100vh-5rem)] overflow-y-auto">{links}</nav>

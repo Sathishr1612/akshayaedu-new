@@ -16,7 +16,7 @@ export const db: DB = load();
 const save = () => persist(db);   // immediate: a reload right after an action must not lose it
 if (typeof window !== 'undefined') window.addEventListener('pagehide', () => persist(db));
 
-export function resetDemo() { try { localStorage.removeItem(KEY); localStorage.removeItem(SKEY); } catch { /* ignore */ } window.location.href = '/portal/login'; }
+export function resetDemo() { try { localStorage.removeItem(KEY); localStorage.removeItem(SKEY); } catch { /* ignore */ } window.location.href = import.meta.env.MODE === 'preview' ? window.location.pathname + '#/login' : '/portal/login'; window.location.reload(); }
 
 // ---------------------------------------------------------------- session / context
 const getUid = (): string | null => { try { return JSON.parse(localStorage.getItem(SKEY) ?? 'null')?.uid ?? null; } catch { return null; } };

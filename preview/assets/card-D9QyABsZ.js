@@ -1,0 +1,1 @@
+import{j as s}from"./index-Diaza4xq.js";import{c as a}from"./utils-DJLWnvcI.js";const t=({className:r,...o})=>s.jsx("div",{className:a("rounded-2xl border border-line bg-white p-5 shadow-card",r),...o});export{t as C};

@@ -1,0 +1,1 @@
+import{j as t,E as r}from"./index-Diaza4xq.js";const o=({msg:e})=>e?e.ok?t.jsx("p",{role:"status",className:"rounded-xl bg-green-50 p-3 text-sm text-green-800",children:e.text}):t.jsx(r,{message:e.text}):null;export{o as N};

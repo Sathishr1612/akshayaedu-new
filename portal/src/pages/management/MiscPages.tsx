@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/lib/supabase';
 import { run, useCoursesLite } from '@/features/common/queries';
@@ -97,7 +98,7 @@ export function SettingsPage() {
         <Field id="sa" label="Average if accuracy is below (%), otherwise strong"><Input id="sa" type="number" min={2} max={100} value={v.avg} onChange={(e) => setF({ ...v, avg: e.target.value })} /></Field>
         <Field id="sm" label="Minimum questions before a topic is classified"><Input id="sm" type="number" min={1} max={50} value={v.minq} onChange={(e) => setF({ ...v, minq: e.target.value })} /></Field>
         <Button type="submit" variant="navy" disabled={a.busy}>Save settings</Button></form></Card>
-      <Card><h2 className="font-head font-bold">Other settings</h2><ul className="mt-2 list-disc pl-5 text-sm text-muted"><li>Classes and subjects: <a className="underline" href="/portal/management/subjects">Subjects</a> page.</li><li>Upload limit: 25 MB; PDF, DOCX, JPG, PNG.</li><li>Payment gateway: configured with Razorpay keys at go-live.</li></ul></Card>
+      <Card><h2 className="font-head font-bold">Other settings</h2><ul className="mt-2 list-disc pl-5 text-sm text-muted"><li>Classes and subjects: <Link className="underline" to="/management/subjects">Subjects</Link> page.</li><li>Upload limit: 25 MB; PDF, DOCX, JPG, PNG.</li><li>Payment gateway: configured with Razorpay keys at go-live.</li></ul></Card>
     </div>
   );
 }

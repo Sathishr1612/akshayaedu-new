@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { homeFor } from '@/features/auth/navigation';
-import { env, isDemo } from '@/lib/env';
+import { env, isDemo, isPreview } from '@/lib/env';
 import { supabase } from '@/lib/supabase';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -31,7 +31,7 @@ export default function LoginPage() {
       const s = await signIn(v.email, v.password);
       // full navigation handled by the redirect above on next render; honour the originally requested page
       const from = location.state?.from;
-      if (from && ((s.role === 'student') === from.startsWith('/student'))) window.history.replaceState(null, '', `/portal${from}`);
+      if (!isPreview && from && ((s.role === 'student') === from.startsWith('/student'))) window.history.replaceState(null, '', `/portal${from}`);
     } catch (e) { setError((e as Error).message); }
   };
 
