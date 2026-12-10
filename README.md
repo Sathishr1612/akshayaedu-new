@@ -11,6 +11,9 @@ One repository, one domain, one backend:
 
 Current status: **Phases 1-2 complete, Phase 3 foundation in place.** See [docs/STATUS.md](docs/STATUS.md).
 
+## Technical documentation
+Full developer reference: [docs/TECHNICAL_DOCUMENTATION.md](docs/TECHNICAL_DOCUMENTATION.md). Slide deck: `presentations/Akshaya_Education_Technical_Documentation.pptx` (rebuild with `node scripts/docs/build-pptx.mjs`).
+
 ## Customer demo (no backend needed)
 `npm run demo:install && npm run demo` then open http://localhost:5180/portal/login. Accounts and walkthrough: [docs/DEMO.md](docs/DEMO.md).
 

@@ -1,0 +1,923 @@
+{
+ "tableCount": 35,
+ "tables": {
+  "profiles": {
+   "columns": 8,
+   "pk": [
+    "id"
+   ],
+   "fks": []
+  },
+  "user_roles": {
+   "columns": 4,
+   "pk": [
+    "user_id"
+   ],
+   "fks": [
+    {
+     "col": "user_id",
+     "table": "profiles",
+     "ref": "id"
+    },
+    {
+     "col": "granted_by",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  },
+  "permissions": {
+   "columns": 2,
+   "pk": [
+    "code"
+   ],
+   "fks": []
+  },
+  "user_permissions": {
+   "columns": 4,
+   "pk": [
+    "user_id",
+    "permission_code"
+   ],
+   "fks": [
+    {
+     "col": "user_id",
+     "table": "profiles",
+     "ref": "id"
+    },
+    {
+     "col": "permission_code",
+     "table": "permissions",
+     "ref": "code"
+    },
+    {
+     "col": "granted_by",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  },
+  "academic_years": {
+   "columns": 6,
+   "pk": [
+    "id"
+   ],
+   "fks": []
+  },
+  "academic_classes": {
+   "columns": 5,
+   "pk": [
+    "id"
+   ],
+   "fks": []
+  },
+  "subjects": {
+   "columns": 4,
+   "pk": [
+    "id"
+   ],
+   "fks": []
+  },
+  "student_profiles": {
+   "columns": 11,
+   "pk": [
+    "user_id"
+   ],
+   "fks": [
+    {
+     "col": "user_id",
+     "table": "profiles",
+     "ref": "id"
+    },
+    {
+     "col": "class_id",
+     "table": "academic_classes",
+     "ref": "id"
+    },
+    {
+     "col": "academic_year_id",
+     "table": "academic_years",
+     "ref": "id"
+    }
+   ]
+  },
+  "teacher_profiles": {
+   "columns": 7,
+   "pk": [
+    "user_id"
+   ],
+   "fks": [
+    {
+     "col": "user_id",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  },
+  "courses": {
+   "columns": 25,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "class_id",
+     "table": "academic_classes",
+     "ref": "id"
+    },
+    {
+     "col": "subject_id",
+     "table": "subjects",
+     "ref": "id"
+    },
+    {
+     "col": "academic_year_id",
+     "table": "academic_years",
+     "ref": "id"
+    },
+    {
+     "col": "created_by",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  },
+  "chapters": {
+   "columns": 5,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "course_id",
+     "table": "courses",
+     "ref": "id"
+    }
+   ]
+  },
+  "topics": {
+   "columns": 5,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "chapter_id",
+     "table": "chapters",
+     "ref": "id"
+    }
+   ]
+  },
+  "batches": {
+   "columns": 7,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "course_id",
+     "table": "courses",
+     "ref": "id"
+    }
+   ]
+  },
+  "teacher_assignments": {
+   "columns": 7,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "teacher_id",
+     "table": "teacher_profiles",
+     "ref": "user_id"
+    },
+    {
+     "col": "course_id",
+     "table": "courses",
+     "ref": "id"
+    },
+    {
+     "col": "subject_id",
+     "table": "subjects",
+     "ref": "id"
+    },
+    {
+     "col": "class_id",
+     "table": "academic_classes",
+     "ref": "id"
+    }
+   ]
+  },
+  "enrollments": {
+   "columns": 12,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "student_id",
+     "table": "student_profiles",
+     "ref": "user_id"
+    },
+    {
+     "col": "course_id",
+     "table": "courses",
+     "ref": "id"
+    },
+    {
+     "col": "batch_id",
+     "table": "batches",
+     "ref": "id"
+    },
+    {
+     "col": "approved_by",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  },
+  "payments": {
+   "columns": 17,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "student_id",
+     "table": "student_profiles",
+     "ref": "user_id"
+    },
+    {
+     "col": "course_id",
+     "table": "courses",
+     "ref": "id"
+    },
+    {
+     "col": "enrollment_id",
+     "table": "enrollments",
+     "ref": "id"
+    },
+    {
+     "col": "recorded_by",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  },
+  "payment_events": {
+   "columns": 7,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "payment_id",
+     "table": "payments",
+     "ref": "id"
+    }
+   ]
+  },
+  "study_materials": {
+   "columns": 17,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "course_id",
+     "table": "courses",
+     "ref": "id"
+    },
+    {
+     "col": "chapter_id",
+     "table": "chapters",
+     "ref": "id"
+    },
+    {
+     "col": "topic_id",
+     "table": "topics",
+     "ref": "id"
+    },
+    {
+     "col": "uploaded_by",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  },
+  "class_schedules": {
+   "columns": 14,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "course_id",
+     "table": "courses",
+     "ref": "id"
+    },
+    {
+     "col": "batch_id",
+     "table": "batches",
+     "ref": "id"
+    },
+    {
+     "col": "teacher_id",
+     "table": "teacher_profiles",
+     "ref": "user_id"
+    },
+    {
+     "col": "chapter_id",
+     "table": "chapters",
+     "ref": "id"
+    },
+    {
+     "col": "created_by",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  },
+  "attendance": {
+   "columns": 6,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "class_schedule_id",
+     "table": "class_schedules",
+     "ref": "id"
+    },
+    {
+     "col": "enrollment_id",
+     "table": "enrollments",
+     "ref": "id"
+    },
+    {
+     "col": "marked_by",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  },
+  "questions": {
+   "columns": 11,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "subject_id",
+     "table": "subjects",
+     "ref": "id"
+    },
+    {
+     "col": "chapter_id",
+     "table": "chapters",
+     "ref": "id"
+    },
+    {
+     "col": "topic_id",
+     "table": "topics",
+     "ref": "id"
+    },
+    {
+     "col": "created_by",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  },
+  "question_options": {
+   "columns": 4,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "question_id",
+     "table": "questions",
+     "ref": "id"
+    }
+   ]
+  },
+  "question_answer_keys": {
+   "columns": 3,
+   "pk": [
+    "question_id"
+   ],
+   "fks": [
+    {
+     "col": "question_id",
+     "table": "questions",
+     "ref": "id"
+    },
+    {
+     "col": "correct_option_id",
+     "table": "question_options",
+     "ref": "id"
+    }
+   ]
+  },
+  "tests": {
+   "columns": 25,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "course_id",
+     "table": "courses",
+     "ref": "id"
+    },
+    {
+     "col": "batch_id",
+     "table": "batches",
+     "ref": "id"
+    },
+    {
+     "col": "chapter_id",
+     "table": "chapters",
+     "ref": "id"
+    },
+    {
+     "col": "topic_id",
+     "table": "topics",
+     "ref": "id"
+    },
+    {
+     "col": "parent_test_id",
+     "table": "tests",
+     "ref": "id"
+    },
+    {
+     "col": "created_by",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  },
+  "test_questions": {
+   "columns": 4,
+   "pk": [
+    "test_id",
+    "question_id"
+   ],
+   "fks": [
+    {
+     "col": "test_id",
+     "table": "tests",
+     "ref": "id"
+    },
+    {
+     "col": "question_id",
+     "table": "questions",
+     "ref": "id"
+    }
+   ]
+  },
+  "test_assignments": {
+   "columns": 4,
+   "pk": [
+    "test_id",
+    "student_id"
+   ],
+   "fks": [
+    {
+     "col": "test_id",
+     "table": "tests",
+     "ref": "id"
+    },
+    {
+     "col": "student_id",
+     "table": "student_profiles",
+     "ref": "user_id"
+    },
+    {
+     "col": "assigned_by",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  },
+  "test_attempts": {
+   "columns": 13,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "test_id",
+     "table": "tests",
+     "ref": "id"
+    },
+    {
+     "col": "student_id",
+     "table": "student_profiles",
+     "ref": "user_id"
+    }
+   ]
+  },
+  "test_answers": {
+   "columns": 6,
+   "pk": [
+    "attempt_id",
+    "question_id"
+   ],
+   "fks": [
+    {
+     "col": "attempt_id",
+     "table": "test_attempts",
+     "ref": "id"
+    },
+    {
+     "col": "question_id",
+     "table": "questions",
+     "ref": "id"
+    },
+    {
+     "col": "selected_option_id",
+     "table": "question_options",
+     "ref": "id"
+    }
+   ]
+  },
+  "offline_marks": {
+   "columns": 8,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "test_id",
+     "table": "tests",
+     "ref": "id"
+    },
+    {
+     "col": "student_id",
+     "table": "student_profiles",
+     "ref": "user_id"
+    },
+    {
+     "col": "entered_by",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  },
+  "revision_assignments": {
+   "columns": 8,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "student_id",
+     "table": "student_profiles",
+     "ref": "user_id"
+    },
+    {
+     "col": "material_id",
+     "table": "study_materials",
+     "ref": "id"
+    },
+    {
+     "col": "topic_id",
+     "table": "topics",
+     "ref": "id"
+    },
+    {
+     "col": "assigned_by",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  },
+  "enquiries": {
+   "columns": 16,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "assigned_to",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  },
+  "announcements": {
+   "columns": 10,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "course_id",
+     "table": "courses",
+     "ref": "id"
+    },
+    {
+     "col": "batch_id",
+     "table": "batches",
+     "ref": "id"
+    },
+    {
+     "col": "created_by",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  },
+  "notifications": {
+   "columns": 8,
+   "pk": [
+    "id"
+   ],
+   "fks": [
+    {
+     "col": "user_id",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  },
+  "audit_logs": {
+   "columns": 7,
+   "pk": [
+    "id"
+   ],
+   "fks": []
+  },
+  "settings": {
+   "columns": 5,
+   "pk": [
+    "key"
+   ],
+   "fks": [
+    {
+     "col": "updated_by",
+     "table": "profiles",
+     "ref": "id"
+    }
+   ]
+  }
+ },
+ "rlsEnabled": [
+  "profiles",
+  "user_roles",
+  "permissions",
+  "user_permissions",
+  "academic_years",
+  "academic_classes",
+  "subjects",
+  "student_profiles",
+  "teacher_profiles",
+  "courses",
+  "chapters",
+  "topics",
+  "batches",
+  "teacher_assignments",
+  "enrollments",
+  "payments",
+  "payment_events",
+  "study_materials",
+  "class_schedules",
+  "attendance",
+  "questions",
+  "question_options",
+  "question_answer_keys",
+  "tests",
+  "test_questions",
+  "test_assignments",
+  "test_attempts",
+  "test_answers",
+  "offline_marks",
+  "revision_assignments",
+  "enquiries",
+  "announcements",
+  "notifications",
+  "audit_logs",
+  "settings"
+ ],
+ "rlsCount": 35,
+ "policyCount": 66,
+ "policies": {
+  "profiles": [
+   "profiles_select:select",
+   "profiles_update_own:update",
+   "profiles_update_admin:update",
+   "profiles_update_staff_students:update"
+  ],
+  "user_roles": [
+   "user_roles_select:select"
+  ],
+  "permissions": [
+   "permissions_select:select"
+  ],
+  "user_permissions": [
+   "user_permissions_select:select",
+   "user_permissions_admin_write:all"
+  ],
+  "academic_classes": [
+   "academic_classes_select:select"
+  ],
+  "student_profiles": [
+   "student_profiles_select:select",
+   "student_profiles_update_own:update",
+   "student_profiles_update_mgmt:update"
+  ],
+  "teacher_profiles": [
+   "teacher_profiles_select:select",
+   "teacher_profiles_admin:all"
+  ],
+  "courses": [
+   "courses_select:select",
+   "courses_admin_write:all"
+  ],
+  "chapters": [
+   "chapters_select:select",
+   "chapters_write:all"
+  ],
+  "topics": [
+   "topics_select:select",
+   "topics_write:all"
+  ],
+  "batches": [
+   "batches_select:select"
+  ],
+  "teacher_assignments": [
+   "teacher_assignments_select:select",
+   "teacher_assignments_admin:all"
+  ],
+  "enrollments": [
+   "enrollments_select:select"
+  ],
+  "payments": [
+   "payments_select:select"
+  ],
+  "payment_events": [
+   "payment_events_admin:select"
+  ],
+  "study_materials": [
+   "materials_select:select",
+   "materials_insert:insert",
+   "materials_update:update",
+   "materials_delete:delete"
+  ],
+  "class_schedules": [
+   "schedules_select:select",
+   "schedules_write:all"
+  ],
+  "attendance": [
+   "attendance_select:select",
+   "attendance_write:all"
+  ],
+  "questions": [
+   "questions_select:select",
+   "questions_insert:insert",
+   "questions_update:update",
+   "questions_delete:delete"
+  ],
+  "question_options": [
+   "question_options_all:all",
+   "question_options_select_mgmt:select"
+  ],
+  "question_answer_keys": [
+   "answer_keys_select:select",
+   "answer_keys_write:all"
+  ],
+  "tests": [
+   "tests_select:select",
+   "tests_insert:insert",
+   "tests_update:update",
+   "tests_delete:delete"
+  ],
+  "test_questions": [
+   "test_questions_select:select",
+   "test_questions_write:all"
+  ],
+  "test_assignments": [
+   "test_assignments_select:select",
+   "test_assignments_write:all"
+  ],
+  "test_attempts": [
+   "test_attempts_mgmt:select"
+  ],
+  "test_answers": [
+   "test_answers_mgmt:select"
+  ],
+  "offline_marks": [
+   "offline_marks_select:select",
+   "offline_marks_write:all"
+  ],
+  "revision_assignments": [
+   "revision_select:select",
+   "revision_complete:update"
+  ],
+  "enquiries": [
+   "enquiries_mgmt:all"
+  ],
+  "announcements": [
+   "announcements_select:select",
+   "announcements_insert:insert",
+   "announcements_update:update",
+   "announcements_delete:delete"
+  ],
+  "notifications": [
+   "notifications_own_select:select",
+   "notifications_own_update:update"
+  ],
+  "audit_logs": [
+   "audit_admin_select:select"
+  ],
+  "settings": [
+   "settings_public_read:select",
+   "settings_admin_write:all"
+  ]
+ },
+ "functions": [
+  "set_updated_at",
+  "try_uuid",
+  "assign_student_code",
+  "assign_faculty_code",
+  "courses_publish_stamp",
+  "attendance_check_course",
+  "auth_role",
+  "is_admin",
+  "is_management",
+  "has_perm",
+  "teaches_course",
+  "can_manage_course",
+  "teaches_subject",
+  "is_enrolled",
+  "my_batch",
+  "teacher_sees_student",
+  "results_visible",
+  "student_can_access_test",
+  "handle_new_user",
+  "audit_changes",
+  "student_profiles_guard",
+  "_notify",
+  "set_user_active",
+  "admin_set_user_role",
+  "bootstrap_first_admin",
+  "accept_guardian_consent",
+  "submit_enquiry",
+  "_today_ist",
+  "_create_enrollment",
+  "request_enrollment",
+  "admin_create_enrollment",
+  "_activate_enrollment",
+  "set_enrollment_status",
+  "_next_receipt_no",
+  "approve_offline_payment",
+  "prepare_online_payment",
+  "attach_gateway_order",
+  "capture_payment",
+  "mark_payment_failed",
+  "tests_recompute_total",
+  "test_questions_lock",
+  "tests_publish_guard",
+  "tests_notify_published",
+  "materials_notify_published",
+  "announcements_notify",
+  "_grade_attempt",
+  "_finalize_expired",
+  "start_attempt",
+  "get_attempt_paper",
+  "save_answer",
+  "submit_attempt",
+  "get_attempt_result",
+  "my_attempts",
+  "_perf",
+  "get_performance",
+  "get_improvement",
+  "get_my_recommendations",
+  "generate_practice_test",
+  "create_retest",
+  "assign_revision"
+ ],
+ "functionCount": 60,
+ "triggerCount": 35,
+ "enums": [
+  {
+   "name": "publication_status",
+   "values": [
+    "draft",
+    "published"
+   ]
+  },
+  {
+   "name": "results_visibility",
+   "values": [
+    "immediate",
+    "after_close",
+    "manual"
+   ]
+  }
+ ],
+ "sqlLines": 2083
+}

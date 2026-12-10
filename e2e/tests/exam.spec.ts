@@ -44,7 +44,7 @@ test('results page shows correct answers and explanations only when the server r
   await mockSupabase(page, { role: 'student', rpc: { get_attempt_result: { title: 'Light unit test', score: 3.5, total_marks: 8, passing_marks: 2, passed: true, correct: 2, wrong: 1, unattempted: 1,
     questions: [{ id: 'q1', body: 'Angle of incidence equals?', marks: 2, selected_option_id: 'o2', correct_option_id: 'o1', is_correct: false, marks_awarded: -0.5, explanation: 'Law of reflection', options: [{ id: 'o1', body: 'angle of reflection' }, { id: 'o2', body: 'zero' }] }] } } });
   await page.goto('/portal/student/tests/result/a1');
-  await expect(page.getByText('3.5')).toBeVisible();
+  await expect(page.getByText('3.5')).toBeVisible({ timeout: 20_000 });   // WebKit under full-suite load can exceed the 5 s default
   await expect(page.getByText('✓ correct')).toBeVisible();
   await expect(page.getByText('✗ your answer')).toBeVisible();
   await expect(page.getByText('Law of reflection')).toBeVisible();

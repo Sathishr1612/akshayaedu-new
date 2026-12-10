@@ -1,0 +1,4 @@
+// Tiny static server for documentation screenshots: node serve-dir.mjs <dir> <port>
+import { createServer } from 'node:http'; import { readFileSync, existsSync, statSync } from 'node:fs'; import { join, extname, resolve, normalize } from 'node:path';
+const dir = resolve(process.argv[2]); const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp4': 'video/mp4' };
+createServer((q, r) => { let f = normalize(join(dir, decodeURIComponent(new URL(q.url, 'http://x').pathname))); if (!f.startsWith(dir)) return r.writeHead(403).end(); if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html'); if (!existsSync(f)) return r.writeHead(404).end('nf'); r.writeHead(200, { 'content-type': types[extname(f)] ?? 'application/octet-stream' }).end(readFileSync(f)); }).listen(Number(process.argv[3]));
