@@ -11,3 +11,5 @@ supabase/.branches/
 test-results/
 playwright-report/
 docs/images/deck-preview/
+docs/images/demo-deck/
+presentations/Akshaya_Education_Application_Demo.*
