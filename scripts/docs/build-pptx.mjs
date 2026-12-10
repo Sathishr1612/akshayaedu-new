@@ -210,6 +210,38 @@ const OK = (l) => chip(l, GREEN), WARN = (l) => chip(l, AMBER), BAD = (l) => chi
   text(s, 0.6, 6.35, W - 1.2, 0.6, 'Supabase Pro (from $25/month) adds daily backups kept 7 days and no inactivity pause. Do not promise unlimited or lifetime free hosting.', { size: 14, bold: true, color: NAVY });
 }
 
+// ================================================================== free hosting A
+{
+  const s = content('Zero monthly cost: what you pay and what you do not', { sub: 'Possible only while usage stays inside the free plans. Prices and limits are the vendors\u2019 and can change.', notes: 'Limits were read from official pages on 2026-12-10. Domain ownership of akshayaedu.com is assumed from the website; confirm with the institute.' });
+  table(s, 0.6, 1.65, [2.9, 3.0, 2.2, 4.0], [
+    ['Service', 'Plan', 'Monthly cost', 'Notes'],
+    ['Cloudflare Pages', 'Free', OK('\u20B90'), 'Website + portal; custom domain with SSL (confirm in dashboard)'],
+    ['Supabase', 'Free', OK('\u20B90'), 'Database, login, files, functions; see limits'],
+    ['GitHub', 'Free', OK('\u20B90'), 'Code and deploy trigger'],
+    ['Auth emails (SMTP)', 'Institute\u2019s existing mail', WARN('\u20B90 extra'), 'Check the mail provider\u2019s sending limit'],
+    ['Domain name', 'Existing akshayaedu.com, or new', WARN('Yearly only'), 'The only purchase; confirm who owns it'],
+    ['Razorpay', 'No setup fee', WARN('Per payment'), '2% + GST per successful payment, paid by the institute'],
+  ], { size: 14, rowH: 0.56 });
+  rect(s, 0.6, 5.85, W - 1.2, 1.0, CREAM, { radius: 0.1 });
+  text(s, 0.85, 5.85, W - 1.7, 1.0, 'So: no monthly hosting or database bill while within free limits. It is not a lifetime promise, and a paid plan may be needed if usage grows.', { size: 16, bold: true, color: NAVY, valign: 'middle' });
+}
+// ================================================================== free hosting B
+{
+  const s = content('Making free hosting safe', { sub: 'Safeguards to build before go-live. None of these exists yet.', notes: 'Free Supabase: paused after 1 week of inactivity, no automatic backups, 1 GB storage, 5 GB monthly egress (official pricing page, 2026-12-10). Whether a scheduled request counts as activity is unverified: test it.' });
+  rect(s, 0.6, 1.7, 6.2, 5.1, CREAM, { radius: 0.12 });
+  text(s, 0.85, 1.8, 5.7, 0.45, 'Safeguards (to be built)', { size: 20, bold: true, color: NAVY });
+  text(s, 0.85, 2.35, 5.75, 4.4, ['Keep-alive: a scheduled request every few days so the project is not paused (test that it works)', 'Weekly backup: database dump plus a copy of the files, saved to the owner\u2019s drive, with written restore steps', 'Size control: uploads limited to 25 MB; compress PDFs', 'Monthly check of the Supabase usage page'], { size: 15, bullets: true, spaceAfter: 10 });
+  rect(s, 7.0, 1.7, 5.73, 5.1, WHITE, { line: LINE, radius: 0.12 });
+  text(s, 7.25, 1.8, 5.3, 0.45, 'Upgrade to a paid plan if', { size: 20, bold: true, color: RED });
+  text(s, 7.25, 2.35, 5.3, 4.4, ['Files exceed 1 GB, or downloads exceed 5 GB a month', 'Automatic backups are required', 'A pause during holidays is not acceptable', 'More than 2 active Supabase projects are needed', 'Supabase Pro starts at $25 per month (official page)'], { size: 15, bullets: true, spaceAfter: 10 });
+}
+// ================================================================== free hosting C
+{
+  const s = content('Free hosting setup order', { sub: 'All accounts should be opened in the institute\u2019s own name.', notes: 'Keep existing MX (email) DNS records when moving DNS to Cloudflare, or the institute email will stop working.' });
+  const steps = [['1', 'Accounts', 'GitHub, Cloudflare, Supabase in the institute\u2019s name'], ['2', 'Supabase', 'New project (Mumbai); supabase db push; deploy invite-user; first admin'], ['3', 'Cloudflare Pages', 'Connect repo (main); build command; output dist; env variables'], ['4', 'Domain', 'Add custom domain; keep existing email (MX) records'], ['5', 'Email', 'Use the institute\u2019s mail as SMTP in Supabase Auth'], ['6', 'Payments', 'Razorpay test mode first, then live keys after verification']];
+  steps.forEach(([k, h, t], i) => { const col = i % 3, row = Math.floor(i / 3); const x = 0.6 + col * 4.1, y = 1.75 + row * 2.55; rect(s, x, y, 3.92, 2.4, CREAM, { radius: 0.12 }); rect(s, x + 0.2, y + 0.2, 0.5, 0.5, NAVY, { radius: 0.25 }); text(s, x + 0.2, y + 0.2, 0.5, 0.5, k, { size: 18, bold: true, color: WHITE, align: 'center', valign: 'middle' }); text(s, x + 0.85, y + 0.2, 2.9, 0.5, h, { size: 19, bold: true, color: NAVY, valign: 'middle' }); text(s, x + 0.2, y + 0.9, 3.55, 1.4, t, { size: 15, color: INK }); });
+}
+
 // ================================================================== 18 deployment
 {
   const s = content('Deployment: GitHub, Cloudflare Pages, Supabase', { sub: 'None of this has been run against live accounts yet. Full guide: docs/TECHNICAL_DOCUMENTATION.md section 6.', notes: 'Diagram: docs/images/deployment.png' });

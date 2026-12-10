@@ -442,6 +442,32 @@ Figures below come from the vendors' official pages fetched on **2026-12-10** (S
 
 ---
 
+### 7.1 Running with no monthly cost (zero-monthly-cost plan)
+
+The institute can run without a monthly hosting or database fee **only while usage stays inside the free plans**. This is not a lifetime promise: vendors set and can change limits.
+
+| Service | Plan | Monthly cost | Notes |
+|---|---|---|---|
+| Cloudflare Pages | Free | ₹0 | website + portal; custom domain; SSL is automatic (confirm in the dashboard) |
+| Supabase | Free | ₹0 | database, auth, storage, functions; limits in the table above |
+| GitHub | Free | ₹0 | code and deploy trigger |
+| Auth emails | the institute's existing mail provider as SMTP | ₹0 extra | check that provider's sending limit |
+| Domain | existing `akshayaedu.com` (shown on the current website; **confirm ownership**) or a new one | yearly only | the only purchase |
+| Razorpay | no setup fee (pricing page, Dec 2026) | per payment | 2% + GST per successful domestic payment, paid by the institute |
+
+**Safeguards to build before go-live (not built yet):**
+1. *Keep-alive:* a scheduled request every few days so the free project is not paused after 1 week of inactivity. Whether Supabase counts such a request as activity is **unverified**; test it.
+2. *Weekly backup:* `supabase db dump --linked` plus a copy of the `course-materials` bucket saved to the owner's drive, with written, rehearsed restore steps (Free has no automatic backups).
+3. *Size control:* uploads ≤ 25 MB (already enforced), compress PDFs; check the Supabase usage page monthly.
+
+**Move to a paid plan if:** files exceed 1 GB or downloads exceed 5 GB/month; automatic backups are required; a pause during holidays is unacceptable; or more than 2 active projects are needed (Supabase Pro from $25/month per the official pricing page).
+
+**Domain/email caution:** when moving DNS to Cloudflare, keep the existing MX (email) records or `contact@akshayaedu.com` will stop receiving mail.
+
+**Setup order:** open all accounts in the institute's name → Supabase project (Mumbai), `supabase db push`, deploy `invite-user`, bootstrap first admin → Cloudflare Pages (repo `main`, build command and output `dist` from §6.3, env vars) → custom domain → SMTP in Supabase Auth → Razorpay test mode, then live.
+
+---
+
 ## 8. Demo and production separation
 
 ### 8.1 How the demo works
